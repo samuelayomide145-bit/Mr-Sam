@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MR. SAM</title>
+<meta name="claude:search" content="A minimalist personal homepage and dashboard. It has a large flip clock, a Google search bar, Work and Creative Studio task lists, quick actions and editable colour themes. It looks like a macOS-style glass command centre.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Sora:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#08090D;--text:#ECEEF5;--muted:#8D93A6;--line:rgba(255,255,255,.08);--glass:rgba(255,255,255,.035);--hover:rgba(255,255,255,.065);--solid:#11131A;--blue:#6E9BFF;--violet:#9B87F5;--amb:.16;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+:root[data-mode=light]{color-scheme:light;--bg:#F4F5F9;--text:#141620;--muted:#5C6274;--line:rgba(10,15,40,.1);--glass:rgba(255,255,255,.6);--hover:#fff;--solid:#fff;--blue:#2F65E0;--violet:#6B50D6;--amb:.12}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--text);font:400 15px/1.5 -apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:var(--amb);background:radial-gradient(50% 40% at 35% 18%,var(--blue),transparent 70%),radial-gradient(40% 36% at 68% 24%,var(--violet),transparent 70%)}
+.wrap{position:relative;max-width:1080px;margin:auto;padding:0 28px}
+button,input,select{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+nav{position:relative;display:flex;justify-content:flex-end;align-items:center;gap:14px;padding:22px 28px}
+.icon{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:var(--glass);transition:.2s}
+.icon:hover{background:var(--hover)}
+header{text-align:center;padding:7vh 0 8vh;animation:in .9s ease both}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+#flip{display:flex;align-items:flex-end;gap:6px;margin-right:auto}
+.flip{position:relative;width:1.45em;height:1.25em;font-size:clamp(36px,5vw,52px);font-weight:800;line-height:1.25em;font-variant-numeric:tabular-nums;perspective:600px}
+.flip b{position:absolute;left:0;right:0;height:50%;overflow:hidden;background:var(--solid);border:1px solid var(--line);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.flip b span{display:block;height:1.25em}
+.flip .t{top:0;border-radius:9px 9px 0 0;border-bottom:1px solid var(--bg)}
+.flip .d{bottom:0;border-radius:0 0 9px 9px}
+.flip .d span{transform:translateY(-50%)}
+.flip .ft{transform-origin:bottom;animation:ft .3s ease-in forwards}
+.flip .fd{transform-origin:top;transform:rotateX(90deg);animation:fd .3s .3s ease-out forwards}
+@keyframes ft{to{transform:rotateX(-90deg)}}
+@keyframes fd{to{transform:rotateX(0)}}
+#ampm{font-size:11px;font-weight:600;color:var(--muted)}
+.sw{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 18px}
+.sw button{width:34px;height:34px;border-radius:50%;border:2px solid var(--line)}
+.sw button[aria-pressed=true]{outline:2px solid var(--text);outline-offset:2px}
+label.row{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+#reply a{color:var(--blue)}
+h1{font-family:Sora,-apple-system,sans-serif;font-size:clamp(38px,6vw,70px);font-weight:600;letter-spacing:-.045em;line-height:1.15;text-wrap:balance;background:linear-gradient(180deg,var(--text) 45%,color-mix(in srgb,var(--text) 55%,var(--blue)));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);font-size:19px;margin:12px 0 38px}
+.sub i{display:inline-block;width:2px;height:1.05em;background:var(--blue);vertical-align:-.18em;margin-left:4px;animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.bar{display:flex;max-width:680px;margin:auto;padding:8px;border-radius:20px;border:1px solid var(--line);background:var(--glass);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);box-shadow:0 20px 50px rgba(0,0,0,.18);transition:border-color .3s,box-shadow .3s}
+.bar:focus-within{border-color:var(--blue);animation:glow 3s ease-in-out infinite}
+@keyframes glow{0%,100%{box-shadow:0 0 22px -6px var(--blue)}50%{box-shadow:0 0 44px -6px var(--violet)}}
+.bar input{flex:1;min-width:0;background:none;border:0;outline:0;padding:10px 14px;font-size:16px}
+.send{width:44px;border-radius:13px;background:var(--text);color:var(--bg)}
+#reply{min-height:48px;max-width:640px;margin:16px auto 0;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.chips button{border:1px solid var(--line);border-radius:99px;padding:7px 15px;font-size:13px;transition:.2s}
+.chips button:hover{background:var(--hover);transform:translateY(-1px)}
+h2{font-size:14px;font-weight:500;color:var(--muted);margin-bottom:14px}
+#grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card{text-align:left;padding:20px;border-radius:16px;border:1px solid var(--line);background:var(--glass);transition:transform .25s,background .25s,border-color .25s}
+.card:hover{transform:translateY(-3px);background:var(--hover);border-color:color-mix(in srgb,var(--blue) 40%,transparent)}
+.card svg{width:20px;height:20px;fill:none;stroke:var(--blue);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;margin-bottom:22px}
+.card b{display:flex;justify-content:space-between;font-weight:500}
+.card small{color:var(--muted);font-weight:400;font-size:12px}
+.card p{color:var(--muted);font-size:13px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:72px 0 30px}
+dialog{margin:auto;width:min(460px,92vw);max-height:80vh;padding:24px;border-radius:20px;border:1px solid var(--line);background:var(--solid);color:var(--text);box-shadow:0 30px 80px rgba(0,0,0,.5)}
+dialog[open]{animation:in .25s ease}
+dialog::backdrop{background:rgba(3,4,8,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;font-size:18px}
+.field{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--glass);margin:6px 0 14px}
+ul{list-style:none;padding:0}
+li{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+li span{flex:1;overflow-wrap:anywhere}
+li.done span{text-decoration:line-through;color:var(--muted)}
+.empty{color:var(--muted);font-size:13px}
+@media(max-width:460px){#grid{grid-template-columns:1fr}.wrap{padding:0 18px}}
+@media(max-width:460px){#ampm{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav>
+<div id="flip" role="timer"><div class="flip"></div><div class="flip"></div><span id="ampm"></span></div>
+<button class="icon" id="gear" aria-label="Customise theme">✎</button>
+<button class="icon" id="me" aria-label="Profile">S</button>
+</nav>
+<div class="wrap">
+<main>
+<header>
+<h1 id="hello">Welcome, Mr. Sam.</h1>
+<p class="sub">What are we doing today?</p>
+<form class="bar" id="form">
+<input id="ask" autocomplete="off" aria-label="Command bar" placeholder="Search Google or type a URL">
+<button class="send" aria-label="Submit">↑</button>
+</form>
+<p id="reply" role="status"></p>
+<div class="chips" id="chips"></div>
+</header>
+<section><h2>Quick access</h2><div id="grid"></div></section>
+</main>
+<footer>Designed for focus. Built for possibilities.</footer>
+</div>
+<dialog id="box"><div class="head"><strong id="title"></strong><button id="close" aria-label="Close">✕</button></div><div id="body"></div></dialog>
+<script>
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('sam:'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('sam:'+k,JSON.stringify(v))}catch{}}};
+const prefs=Object.assign({name:'Mr. Sam',bg:'#08090D',accent:'#6E9BFF',h24:false},store.get('prefs',{}));
+const spaces=[
+['Work','Priorities and follow-ups','M4 8h16v11H4zM9 8V5h6v3M4 13h16'],
+['Creative Studio','Concepts and experiments','M12 3l2 7 7 2-7 2-2 7-2-7-7-2 7-2z']];
+const actions=[['Start something new','Creative Studio'],['Write something','Creative Studio'],['Explore an idea','Creative Studio'],['Plan my day','Work']];
+const el=(tag,props={},...kids)=>{const n=Object.assign(document.createElement(tag),props);n.append(...kids);return n};
+const items=s=>store.get(s,[]);
+function cards(){$('grid').replaceChildren(...spaces.map(([name,desc,d])=>{
+const open=items(name).filter(i=>!i.done).length;
+const b=el('button',{className:'card',onclick:()=>space(name)});
+b.innerHTML=`<svg viewBox="0 0 24 24"><path d="${d}"/></svg><b>${name}<small>${open?open+' open':''}</small></b><p>${desc}</p>`;
+return b}))}
+function show(title){$('title').textContent=title;$('body').replaceChildren();if(!$('box').open)$('box').showModal()}
+function space(name){
+show(name);
+const list=el('ul'),input=el('input',{className:'field',placeholder:'Add an item and press Enter',autofocus:true});
+const save=a=>{store.set(name,a);draw(a);cards()};
+let data=items(name);
+function draw(a){data=a;list.replaceChildren(...a.map((it,i)=>el('li',{className:it.done?'done':''},
+el('input',{type:'checkbox',checked:it.done,ariaLabel:'Done: '+it.text,onchange:e=>save(data.map((x,j)=>j===i?{...x,done:e.target.checked}:x))}),
+el('span',{textContent:it.text}),
+el('button',{textContent:'✕',ariaLabel:'Delete '+it.text,onclick:()=>save(data.filter((_,j)=>j!==i))}))));
+if(!a.length)list.append(el('p',{className:'empty',textContent:'Nothing here yet. Add your first item above.'}))}
+input.onkeydown=e=>{const t=input.value.trim();if(e.key==='Enter'&&!e.isComposing&&t){save([...data,{text:t,done:false}]);input.value=''}};
+$('body').append(input,list);draw(data);input.focus()}
+$('form').onsubmit=e=>{e.preventDefault();const q=$('ask').value.trim();if(!q)return;
+const url=/^(https?:\/\/)?[\w-]+(\.[\w-]+)+(\/\S*)?$/.test(q)?(q.startsWith('http')?q:'https://'+q):'https://www.google.com/search?q='+encodeURIComponent(q);
+const link=()=>el('a',{href:url,target:'_blank',rel:'noopener noreferrer',textContent:'Open it here'});
+link().click();$('reply').replaceChildren('Opening in a new tab. Nothing happened? ',link());$('ask').value=''};
+$('chips').append(...actions.map(([label,s])=>el('button',{textContent:label,onclick:()=>space(s)})));
+const themes=[['Midnight','#08090D','#6E9BFF'],['Violet','#0E0A18','#A78BFA'],['Forest','#07110D','#4ADE9F'],['Ember','#140B09','#FF8A65'],['Graphite','#1B1C1F','#C9CDD6'],['Daylight','#F4F5F9','#2F65E0'],['Sand','#F5F0E8','#A0632B']];
+const savePrefs=()=>{store.set('prefs',prefs);apply()};
+function settings(){
+show('Customise');
+const name=el('input',{className:'field',value:prefs.name,oninput:()=>{prefs.name=name.value.trim()||'Mr. Sam';savePrefs()}});
+const sw=el('div',{className:'sw'},...themes.map(([n,bg,accent])=>{const b=el('button',{title:n,ariaLabel:n+' theme',ariaPressed:String(prefs.bg===bg&&prefs.accent===accent),onclick:()=>{Object.assign(prefs,{bg,accent});savePrefs();settings()}});b.style.background=`linear-gradient(135deg,${bg} 50%,${accent} 50%)`;return b}));
+const colour=(text,k)=>el('label',{className:'row'},text,el('input',{type:'color',value:prefs[k],oninput:e=>{prefs[k]=e.target.value;savePrefs()}}));
+const h=el('input',{type:'checkbox',checked:prefs.h24,onchange:()=>{prefs.h24=h.checked;savePrefs()}});
+$('body').append(el('label',{},'Name',name),'Theme',sw,colour('Accent colour','accent'),colour('Background colour','bg'),el('label',{className:'row'},'24-hour clock',h),
+el('button',{className:'field',textContent:'Reset to default',onclick:()=>{Object.assign(prefs,{bg:'#08090D',accent:'#6E9BFF'});savePrefs();settings()}}))}
+function profile(){show(prefs.name);const n=spaces.reduce((t,[s])=>t+items(s).filter(i=>!i.done).length,0);
+$('body').append(el('p',{textContent:`${n} open item${n===1?'':'s'} across your workspaces.`}),el('p',{className:'empty',textContent:'Shortcuts: ⌘K or / for the command bar, 1 or 2 to open a workspace, Esc to close.'}))}
+function flip(box,v){const old=box.dataset.v;if(old===v)return;box.dataset.v=v;
+const half=(c,t)=>el('b',{className:c},el('span',{textContent:t}));
+box.replaceChildren(half('t',v),half('d',old??v),...(old?[half('t ft',old),half('d fd',v)]:[]))}
+function tick(){const d=new Date(),h=d.getHours(),pad=n=>String(n).padStart(2,'0');
+const hh=pad(prefs.h24?h:h%12||12),mm=pad(d.getMinutes()),units=$('flip').querySelectorAll('.flip');
+flip(units[0],hh);flip(units[1],mm);$('ampm').textContent=prefs.h24?'':h<12?'AM':'PM';$('flip').ariaLabel=hh+':'+mm}
+function apply(){const r=document.documentElement,n=parseInt(prefs.bg.slice(1),16);
+r.dataset.mode=((n>>16)*.299+(n>>8&255)*.587+(n&255)*.114)>140?'light':'dark';
+r.style.setProperty('--bg',prefs.bg);r.style.setProperty('--blue',prefs.accent);
+$('hello').textContent=`Welcome, ${prefs.name}.`;$('me').textContent=(prefs.name.replace(/^(mr|mrs|ms|dr)\.?\s+/i,'')[0]||'S').toUpperCase();tick()}
+$('gear').onclick=settings;$('me').onclick=profile;$('close').onclick=()=>$('box').close();
+$('box').onclick=e=>{if(e.target===$('box'))$('box').close()};
+addEventListener('keydown',e=>{
+if($('box').open)return;
+const typing=/INPUT|SELECT/.test(document.activeElement.tagName);
+if(((e.metaKey||e.ctrlKey)&&e.key==='k')||(e.key==='/'&&!typing)){e.preventDefault();$('ask').focus()}
+else if(!typing&&!e.metaKey&&!e.ctrlKey&&spaces[e.key-1]){e.preventDefault();space(spaces[e.key-1][0])}});
+apply();cards();setInterval(tick,1000);
+</script>
+</body>
+</html>
